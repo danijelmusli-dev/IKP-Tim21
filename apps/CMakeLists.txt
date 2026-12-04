@@ -1,0 +1,5 @@
+add_subdirectory(broker)
+add_subdirectory(producer)
+add_subdirectory(consumer)
+add_subdirectory(admin)
+add_subdirectory(stress)

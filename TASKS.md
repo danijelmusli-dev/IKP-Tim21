@@ -29,7 +29,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
 
 | PR | Vlasnik | Zavisi od | Status |
 |---|---|---|---|
-| PR-00a | A | — | [ ] |
+| PR-00a | A | — | [~] [#2](https://github.com/danijelmusli-dev/IKP-Tim21/pull/2) |
 | PR-00b | B | 00a | [ ] |
 | A1 | A | 00b | [ ] |
 | B1 | B | 00b | [ ] |
@@ -51,8 +51,8 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
 
 ## Faza 0 — Temelj
 
-### [ ] PR-00a — CMake skelet + CI
-- **Vlasnik:** A · **Recenzent:** B · **Zavisi od:** — · **Grana:** `a/00a-skeleton-ci`
+### [~] PR-00a — CMake skelet + CI
+- **Vlasnik:** A · **Recenzent:** B · **Zavisi od:** — · **Grana:** `a/00a-skeleton-ci` · **PR:** [#2](https://github.com/danijelmusli-dev/IKP-Tim21/pull/2)
 - [ ] CMake skelet: svi ciljevi kao prazne biblioteke (`pmq_contract`, `pmq_domain`, `pmq_application`, `pmq_structures`, `pmq_platform`, `pmq_protocol`, `pmq_transport`, `pmq_server`) + prazni `apps/` izvršni fajlovi
 - [ ] GoogleTest (FetchContent) + CTest
 - [ ] `.clang-format`, `.clang-tidy`
