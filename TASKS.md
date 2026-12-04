@@ -31,7 +31,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
 |---|---|---|---|
 | PR-00a | A | — | [~] [#2](https://github.com/danijelmusli-dev/IKP-Tim21/pull/2) |
 | PR-00b | B | 00a | [ ] |
-| A1 | A | 00b | [ ] |
+| A1 | A | 00b | [~] [#3](https://github.com/danijelmusli-dev/IKP-Tim21/pull/3) (draft, stacked) |
 | B1 | B | 00b | [ ] |
 | A2 | A | A1 | [ ] |
 | A3 | A | A2 | [ ] |
@@ -78,7 +78,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
 
 ## Faza 1 — Osnove
 
-### [ ] A1 — Domen
+### [~] A1 — Domen
 - **Vlasnik:** A · **Recenzent:** B · **Zavisi od:** 00b · **Grana:** `a/a1-domain`
 - [ ] `Message` entitet: RAII payload, `id`, `priority`, `seq`, `sentAt`, `deliveredAt`, `consumer`, stanje `READY`/`IN_FLIGHT`
 - [ ] `PriorityPolicy::parse(uint8_t)`: 0..2 → prioritet, 255 → Low, ostalo → `InvalidPriority`
