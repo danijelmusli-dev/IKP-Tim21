@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Koji delovi su izmenjeni: core/platform -> poslovi A, protocol/transport/server/apps -> poslovi B,
+  # contract/ i zajednicki build fajlovi -> svi.
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      core: ${{ steps.filter.outputs.core }}
+      edge: ${{ steps.filter.outputs.edge }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            shared: &shared
+              - 'contract/**'
+              - 'CMakeLists.txt'
+              - 'cmake/**'
+              - '.github/workflows/**'
+            core:
+              - *shared
+              - 'core/**'
+              - 'platform/**'
+            edge:
+              - *shared
+              - 'protocol/**'
+              - 'transport/**'
+              - 'server/**'
+              - 'apps/**'
+
+  format:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Instaliraj clang-format 18
+        run: sudo apt-get update && sudo apt-get install -y clang-format-18
+      - name: clang-format na izmenjenim fajlovima
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          mapfile -t files < <(git diff --name-only --diff-filter=ACMR "$BASE_SHA"...HEAD \
+            -- '*.cpp' '*.hpp' '*.h' '*.cc' '*.ipp')
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "Nema izmenjenih C++ fajlova."
+            exit 0
+          fi
+          printf '%s\n' "${files[@]}"
+          clang-format-18 --dry-run -Werror "${files[@]}"
+
+  boundary-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 scripts/boundary_check.py
+
+  # Osnova za core-tests (A1) i protocol-tests (B1).
+  build-linux:
+    needs: changes
+    if: needs.changes.outputs.core == 'true' || needs.changes.outputs.edge == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=g++
+      - name: Build
+        run: cmake --build build -j
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --no-tests=error
+
+  windows-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -A x64
+      - name: Build (Debug, /W4 /WX)
+        run: cmake --build build --config Debug
