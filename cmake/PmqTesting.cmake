@@ -14,11 +14,12 @@ FetchContent_MakeAvailable(googletest)
 
 include(GoogleTest)
 
-# pmq_add_gtest(NAME <ime> SOURCES <fajlovi...> [LIBS <ciljevi...>])
+# pmq_add_gtest(NAME <ime> SOURCES <fajlovi...> [LIBS <ciljevi...>] [LABELS <oznake...>])
+# LABELS omogucava CI poslu da pokrene samo svoje testove (ctest -L core).
 function(pmq_add_gtest)
-    cmake_parse_arguments(ARG "" "NAME" "SOURCES;LIBS" ${ARGN})
+    cmake_parse_arguments(ARG "" "NAME" "SOURCES;LIBS;LABELS" ${ARGN})
     add_executable(${ARG_NAME} ${ARG_SOURCES})
     target_link_libraries(${ARG_NAME} PRIVATE ${ARG_LIBS} GTest::gtest_main GTest::gmock)
     pmq_apply_warnings(${ARG_NAME})
-    gtest_discover_tests(${ARG_NAME} DISCOVERY_MODE PRE_TEST)
+    gtest_discover_tests(${ARG_NAME} DISCOVERY_MODE PRE_TEST PROPERTIES LABELS "${ARG_LABELS}")
 endfunction()
