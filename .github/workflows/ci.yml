@@ -1,8 +1,8 @@
 name: CI
 
 on:
+  # Svi PR-ovi, ukljucujuci stacked (base = druga grana).
   pull_request:
-    branches: [main]
   push:
     branches: [main]
 
