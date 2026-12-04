@@ -75,7 +75,21 @@ jobs:
           python-version: '3.12'
       - run: python3 scripts/boundary_check.py
 
-  # Osnova za core-tests (A1) i protocol-tests (B1).
+  # Jezgro (A): domain, application, structures sa ASan + UBSan, bez windows.h.
+  core-tests:
+    needs: changes
+    if: needs.changes.outputs.core == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure (ASan + UBSan)
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_COMPILER=g++ -DPMQ_SANITIZE=ON
+      - name: Build
+        run: cmake --build build -j --target pmq_core_tests_all
+      - name: Test
+        run: ctest --test-dir build -L core --output-on-failure --no-tests=error
+
+  # Ceo Linux build (svi slojevi bez Win32) + svi testovi.
   build-linux:
     needs: changes
     if: needs.changes.outputs.core == 'true' || needs.changes.outputs.edge == 'true'
