@@ -1,0 +1,12 @@
+# Vlasnistvo po CLAUDE.md §2. Svaki PR recenzira drugi inzenjer.
+
+# Zajednicko (build, CI, skripte, dokumentacija)
+*                 @danijelmusli-dev @Kikiriki007
+
+/contract/        @danijelmusli-dev @Kikiriki007
+/core/            @danijelmusli-dev
+/platform/        @danijelmusli-dev
+/protocol/        @Kikiriki007
+/transport/       @Kikiriki007
+/server/          @Kikiriki007
+/apps/            @Kikiriki007
