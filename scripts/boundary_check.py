@@ -23,11 +23,16 @@ ALLOWED: dict[str, set[str]] = {
     "structures": {"contract", "domain", "structures"},
     "core_tests": {"contract", "domain", "application", "structures", "core", "core_tests"},
     "platform": {"contract", "domain", "platform"},
+    # platform/tests koristi ILock contract test iz core/tests/support (oba su deo A).
+    "platform_tests": {"contract", "domain", "platform", "core_tests", "platform_tests"},
     "protocol": {"contract", "protocol"},
     "transport": {"contract", "protocol", "transport"},
     "server": {"contract", "protocol", "server"},
     "apps": {"contract", "protocol", "transport", "server", "apps"},
 }
+
+# Imena koja pripadaju sloju pod drugim imenom (include pmq/<ime>/, cilj pmq_<ime>).
+ALIASES = {"core_testing": "core_tests"}
 
 CORE_FAMILY = {"domain", "application", "structures", "core_tests"}
 
@@ -53,14 +58,18 @@ def layer_of_path(parts: tuple[str, ...]) -> str | None:
         return None
     if parts[0] == "core":
         return CORE_SUB.get(parts[1]) if len(parts) > 1 else "core"
+    if parts[0] == "platform" and len(parts) > 1 and parts[1] == "tests":
+        return "platform_tests"
     return parts[0] if parts[0] in TOP_LEVEL else None
 
 
 def layer_of_include(include: str) -> str | None:
     """Sloj na koji include pokazuje (pmq/<sloj>/ ili segment putanje)."""
     match = PMQ_INCLUDE_RE.search(include)
-    if match and match.group(1) in ALLOWED:
-        return match.group(1)
+    if match:
+        name = ALIASES.get(match.group(1), match.group(1))
+        if name in ALLOWED:
+            return name
     dirs = [p for p in include.replace("\\", "/").split("/")[:-1] if p not in ("", ".", "..")]
     for i, segment in enumerate(dirs):
         if segment == "core":
@@ -96,7 +105,7 @@ def check_links(path: Path, rel: str, layer: str) -> list[str]:
     text = path.read_text(encoding="utf-8", errors="replace")
     for block in LINK_BLOCK_RE.finditer(text):
         for target_match in PMQ_TARGET_RE.finditer(block.group(2)):
-            target = target_match.group(1)
+            target = ALIASES.get(target_match.group(1), target_match.group(1))
             if target not in ALLOWED or is_allowed(layer, target):
                 continue
             lineno = text.count("\n", 0, block.start(2) + target_match.start()) + 1
