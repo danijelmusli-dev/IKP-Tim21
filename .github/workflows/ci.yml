@@ -111,3 +111,16 @@ jobs:
         run: cmake -S . -B build -A x64
       - name: Build (Debug, /W4 /WX)
         run: cmake --build build --config Debug
+
+  # ctest Debug: ILock contract test za CriticalSectionLock, Win32Thread, TickClock, AtomicIdGenerator.
+  windows-tests:
+    needs: windows-build
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -A x64
+      - name: Build (Debug)
+        run: cmake --build build --config Debug
+      - name: Test
+        run: ctest --test-dir build -C Debug --output-on-failure --no-tests=error
