@@ -34,7 +34,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
 | A1 | A | 00b | [~] [#3](https://github.com/danijelmusli-dev/IKP-Tim21/pull/3) (draft, stacked) |
 | B1 | B | 00b | [ ] |
 | A2 | A | A1 | [~] [#4](https://github.com/danijelmusli-dev/IKP-Tim21/pull/4) (draft, stacked) |
-| A3 | A | A2 | [ ] |
+| A3 | A | A2 | [~] [#5](https://github.com/danijelmusli-dev/IKP-Tim21/pull/5) (draft, stacked) |
 | B2 | B | B1 | [ ] |
 | A4 | A | A2 | [ ] |
 | B3 | B | B2 | [ ] |
@@ -117,7 +117,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
 - **Gotovo kada:**
   - [ ] Zajednički `ILock` contract test prolazi za `StdMutexLock` (Linux) i `CriticalSectionLock` (Windows)
 
-### [ ] A3 — `SortedListQueue`
+### [~] A3 — `SortedListQueue`
 - **Vlasnik:** A · **Recenzent:** B · **Zavisi od:** A2 · **Grana:** `a/a3-sorted-list-queue`
 - [ ] Sortiran upis u `unique_ptr` povezanu listu (bez `std::priority_queue`)
 - [ ] `pop()` glave O(1)
