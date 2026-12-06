@@ -23,8 +23,10 @@ ALLOWED: dict[str, set[str]] = {
     "structures": {"contract", "domain", "structures"},
     "core_tests": {"contract", "domain", "application", "structures", "core", "core_tests"},
     "platform": {"contract", "domain", "platform"},
-    # platform/tests koristi ILock contract test iz core/tests/support (oba su deo A).
-    "platform_tests": {"contract", "domain", "platform", "core_tests", "platform_tests"},
+    # platform/tests koristi ILock contract test iz core/tests/support (oba su deo A) i sa
+    # pravim CriticalSectionLock-om pokrece BrokerService nad pravim strukturama.
+    "platform_tests": {"contract", "domain", "application", "structures", "platform",
+                       "core_tests", "platform_tests"},
     "protocol": {"contract", "protocol"},
     "transport": {"contract", "protocol", "transport"},
     "server": {"contract", "protocol", "server"},
