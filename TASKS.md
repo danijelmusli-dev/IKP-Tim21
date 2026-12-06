@@ -40,7 +40,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
 | B3 | B | B2 | [ ] |
 | A5 | A | A3, A4 | [~] [#7](https://github.com/danijelmusli-dev/IKP-Tim21/pull/7) (draft, stacked) |
 | B4 | B | B3 | [ ] |
-| A6 | A | A5 | [ ] |
+| A6 | A | A5 | [~] [#8](https://github.com/danijelmusli-dev/IKP-Tim21/pull/8) (draft, stacked) |
 | A7 | A | A5 | [ ] |
 | B5 | B | B4 | [ ] |
 | I1 | A | A6, A7, B4 | [ ] |
@@ -188,7 +188,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
   - [ ] Broker prima konekciju i odgovara stub vrednostima
   - [ ] Zatvaranje klijenta poziva `releaseConsumer` (provereno na stubu)
 
-### [ ] A6 — Konkurentnost + curenje memorije
+### [~] A6 — Konkurentnost + curenje memorije
 - **Vlasnik:** A · **Recenzent:** B · **Zavisi od:** A5 · **Grana:** `a/a6-concurrency`
 - [ ] Konkurentni testovi u procesu (10 pisaca + 5 čitača)
 - [ ] ASan/UBSan na Linuxu (CI `core-tests`)

@@ -5,5 +5,7 @@ pmq_add_gtest(
         win32_thread_test.cpp
         tick_clock_test.cpp
         atomic_id_generator_test.cpp
-    LIBS pmq_platform pmq_core_testing
+        broker_concurrency_test.cpp
+        memory_leak_test.cpp
+    LIBS pmq_platform pmq_application pmq_structures pmq_core_testing
     LABELS platform)
