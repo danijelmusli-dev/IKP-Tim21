@@ -28,6 +28,7 @@ pmq_add_gtest(
     SOURCES
         application/use_cases_test.cpp
         application/broker_service_test.cpp
+        application/broker_concurrency_test.cpp
     LIBS pmq_application pmq_structures pmq_core_testing
     LABELS core)
 
