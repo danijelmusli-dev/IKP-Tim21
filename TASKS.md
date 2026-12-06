@@ -41,7 +41,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
 | A5 | A | A3, A4 | [~] [#7](https://github.com/danijelmusli-dev/IKP-Tim21/pull/7) (draft, stacked) |
 | B4 | B | B3 | [ ] |
 | A6 | A | A5 | [ ] |
-| A7 | A | A5 | [ ] |
+| A7 | A | A5 | [~] [#9](https://github.com/danijelmusli-dev/IKP-Tim21/pull/9) (draft, stacked) |
 | B5 | B | B4 | [ ] |
 | I1 | A | A6, A7, B4 | [ ] |
 | B6 | B | I1, B5 | [ ] |
@@ -197,7 +197,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
   - [ ] Nijedna poruka izgubljena ni duplirana
   - [ ] 0 curenja
 
-### [ ] A7 — Redelivery
+### [~] A7 — Redelivery
 - **Vlasnik:** A · **Recenzent:** B · **Zavisi od:** A5 · **Grana:** `a/a7-redelivery`
 - [ ] Use-case `RequeueExpired` (`takeExpired` → otključaj → `insert`)
 - [ ] Use-case `ReleaseConsumer` (`takeByConsumer` → otključaj → `insert`)
