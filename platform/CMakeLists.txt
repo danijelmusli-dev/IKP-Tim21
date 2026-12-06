@@ -2,6 +2,7 @@
 add_library(pmq_platform STATIC
     src/critical_section_lock.cpp
     src/win32_thread.cpp
+    src/expiry_monitor.cpp
     src/tick_clock.cpp
     src/atomic_id_generator.cpp)
 add_library(pmq::platform ALIAS pmq_platform)
