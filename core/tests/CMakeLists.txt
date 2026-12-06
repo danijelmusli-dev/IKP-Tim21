@@ -24,6 +24,14 @@ pmq_add_gtest(
     LABELS core)
 
 pmq_add_gtest(
+    NAME pmq_application_tests
+    SOURCES
+        application/use_cases_test.cpp
+        application/broker_service_test.cpp
+    LIBS pmq_application pmq_structures pmq_core_testing
+    LABELS core)
+
+pmq_add_gtest(
     NAME pmq_structures_tests
     SOURCES
         structures/sorted_list_queue_test.cpp
@@ -32,4 +40,5 @@ pmq_add_gtest(
     LABELS core)
 
 # Svi core testovi; CI posao core-tests gradi samo ovaj cilj (bez B dela).
-add_custom_target(pmq_core_tests_all DEPENDS pmq_domain_tests pmq_sync_tests pmq_structures_tests)
+add_custom_target(pmq_core_tests_all DEPENDS pmq_domain_tests pmq_sync_tests pmq_application_tests
+    pmq_structures_tests)
