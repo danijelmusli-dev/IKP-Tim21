@@ -25,7 +25,9 @@ pmq_add_gtest(
 
 pmq_add_gtest(
     NAME pmq_structures_tests
-    SOURCES structures/sorted_list_queue_test.cpp
+    SOURCES
+        structures/sorted_list_queue_test.cpp
+        structures/chained_in_flight_map_test.cpp
     LIBS pmq_structures pmq_core_testing
     LABELS core)
 

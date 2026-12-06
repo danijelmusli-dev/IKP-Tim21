@@ -36,7 +36,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
 | A2 | A | A1 | [~] [#4](https://github.com/danijelmusli-dev/IKP-Tim21/pull/4) (draft, stacked) |
 | A3 | A | A2 | [~] [#5](https://github.com/danijelmusli-dev/IKP-Tim21/pull/5) (draft, stacked) |
 | B2 | B | B1 | [ ] |
-| A4 | A | A2 | [ ] |
+| A4 | A | A2 | [~] [#6](https://github.com/danijelmusli-dev/IKP-Tim21/pull/6) (draft, stacked) |
 | B3 | B | B2 | [ ] |
 | A5 | A | A3, A4 | [ ] |
 | B4 | B | B3 | [ ] |
@@ -142,7 +142,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
 
 ## Faza 3 — Logika
 
-### [ ] A4 — `ChainedInFlightMap`
+### [~] A4 — `ChainedInFlightMap`
 - **Vlasnik:** A · **Recenzent:** B · **Zavisi od:** A2 · **Grana:** `a/a4-inflight-map`
 - [ ] 101 bucket, indeks `id % 101`, chaining (bez `std::unordered_map`)
 - [ ] `put`, `take(id)`, `takeExpired(now, timeout)`, `takeByConsumer(id)`, `count()`
