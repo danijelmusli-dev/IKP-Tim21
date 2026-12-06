@@ -36,9 +36,9 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
 | A2 | A | A1 | [~] [#4](https://github.com/danijelmusli-dev/IKP-Tim21/pull/4) (draft, stacked) |
 | A3 | A | A2 | [~] [#5](https://github.com/danijelmusli-dev/IKP-Tim21/pull/5) (draft, stacked) |
 | B2 | B | B1 | [ ] |
-| A4 | A | A2 | [ ] |
+| A4 | A | A2 | [~] [#6](https://github.com/danijelmusli-dev/IKP-Tim21/pull/6) (draft, stacked) |
 | B3 | B | B2 | [ ] |
-| A5 | A | A3, A4 | [ ] |
+| A5 | A | A3, A4 | [~] [#7](https://github.com/danijelmusli-dev/IKP-Tim21/pull/7) (draft, stacked) |
 | B4 | B | B3 | [ ] |
 | A6 | A | A5 | [ ] |
 | A7 | A | A5 | [ ] |
@@ -142,7 +142,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
 
 ## Faza 3 — Logika
 
-### [ ] A4 — `ChainedInFlightMap`
+### [~] A4 — `ChainedInFlightMap`
 - **Vlasnik:** A · **Recenzent:** B · **Zavisi od:** A2 · **Grana:** `a/a4-inflight-map`
 - [ ] 101 bucket, indeks `id % 101`, chaining (bez `std::unordered_map`)
 - [ ] `put`, `take(id)`, `takeExpired(now, timeout)`, `takeByConsumer(id)`, `count()`
@@ -161,7 +161,7 @@ Redosled spajanja (iz plana): `00a, 00b, A1, B1, A2, A3, B2, A4, B3, A5, B4, A6,
   - [ ] Testovi sa `FakeBrokerService` za sve 4 akcije
   - [ ] Nepoznat `type` → `MSG_ERROR` / `R_BAD_TYPE`
 
-### [ ] A5 — Use-case-ovi + `BrokerService`
+### [~] A5 — Use-case-ovi + `BrokerService`
 - **Vlasnik:** A · **Recenzent:** B · **Zavisi od:** A3, A4 · **Grana:** `a/a5-use-cases`
 - [ ] `SendMessage` (validacija preko `PriorityPolicy`, prazan payload → `EmptyPayload`, dodela `id`/`seq`/`sentAt`)
 - [ ] `ReceiveMessage` (pop → otključaj → `put` sa `consumer` i `deliveredAt`; prazan → `QueueEmpty`)
